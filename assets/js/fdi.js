@@ -25,6 +25,7 @@
   function usd(m) {
     if (m == null) return '—';
     var a = Math.abs(m), sign = m < 0 ? '−' : '';
+    if (a >= 1e6) return sign + Util.nf2.format(a / 1e6) + ' трлн $';
     if (a >= 1000) return sign + nf1.format(a / 1000) + ' млрд $';
     return sign + nf0.format(a) + ' млн $';
   }

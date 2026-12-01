@@ -8,5 +8,6 @@ index.html     главная
 stock.html     накопленные ПИИ
 flows.html     потоки и доходы
 compare.html   сравнение стран
+world.html     ПИИ в мире (топ инвесторов и получателей, регионы)
 data/fdi.js    данные (создаёт build_data.py в папке проекта)
 ```

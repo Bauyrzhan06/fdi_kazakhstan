@@ -39,3 +39,12 @@
   .chart-wrap--line { height: 260px; }
   .filter { min-width: 0; width: 100%; }
 }
+
+/* Главная: четыре плитки — сетка 2 × 2 */
+.cards--4 { grid-template-columns: repeat(2, 1fr); }
+.cards--4 .tile { min-height: 0; }
+@media (max-width: 980px) { .cards--4 { grid-template-columns: 1fr; } }
+
+/* Шапка с пятью пунктами меню: без переносов */
+.nav a { white-space: nowrap; padding: 10px 14px; }
+@media (max-width: 1240px) { .brand__sep, .brand__prod { display: none; } }

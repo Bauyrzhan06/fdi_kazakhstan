@@ -3,7 +3,7 @@
    На странице нужны два пустых блока:
      <div id="app-header" data-active="stock"></div>
      <div id="app-footer"></div>
-   data-active: index | stock | flows | compare
+   data-active: index | stock | flows | compare | world
    Чтобы добавить пункт меню — допишите его в массив NAV.
    ============================================================ */
 (function () {
@@ -13,7 +13,8 @@
     ['index',   'index.html',   'Главная'],
     ['stock',   'stock.html',   'Накопленные ПИИ'],
     ['flows',   'flows.html',   'Потоки и доходы'],
-    ['compare', 'compare.html', 'Сравнение стран']
+    ['compare', 'compare.html', 'Сравнение стран'],
+    ['world',   'world.html',   'ПИИ в мире']
   ];
 
   function header(active) {

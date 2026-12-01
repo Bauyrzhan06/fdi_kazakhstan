@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПИИ в мире · Аналитика инвестиций</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/kz.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261201c">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app-header" data-active="world"></div>
+
+<main class="container page">
+
+  <section class="hero">
+    <div class="crumbs"><a href="index.html">Главная</a><span>›</span><b>ПИИ в мире</b></div>
+    <span class="hero__badge" id="badge">Всемирный банк · WDI</span>
+    <h1>Прямые инвестиции в мире</h1>
+    <p class="hero__sub">Какие страны больше всего инвестируют за рубеж, куда идут инвестиции и как распределяется капитал по регионам. Данные по 200+ экономикам, 2015–2025.</p>
+  </section>
+
+  <div class="kpi-row" id="kpis"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Год анализа</h2>
+    <p class="sec__sub">Диаграммы и таблицы ниже показывают выбранный год</p>
+  </div>
+  <div id="segYear"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Кто инвестирует больше всех</h2>
+    <p class="sec__sub">Страны-источники: чистый отток прямых инвестиций за рубеж</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Топ-10 инвесторов мира</div><div class="card__sub" id="subOutPie"></div></div>
+        <span class="badge badge--green">Отток</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chOutPie"></canvas></div>
+        <ul class="legend" id="lgOutPie"></ul>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Инвестиции по регионам-источникам</div><div class="card__sub">Отток и приток ПИИ по регионам, млн $</div></div>
+        <span class="badge badge--gold">Регионы</span>
+      </div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--md"><canvas id="chRegions"></canvas></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Топ-20 стран-инвесторов</div><div class="card__sub" id="subOutTbl"></div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csvOut">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table"><thead id="headOut"></thead><tbody id="tblOut"></tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec__title">Куда идут инвестиции</h2>
+    <p class="sec__sub">Страны-получатели: чистый приток прямых иностранных инвестиций</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Топ-10 получателей ПИИ</div><div class="card__sub" id="subInPie"></div></div>
+        <span class="badge badge--green">Приток</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chInPie"></canvas></div>
+        <ul class="legend" id="lgInPie"></ul>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Приток по регионам</div><div class="card__sub" id="subRegPie"></div></div>
+        <span class="badge badge--gold">Регионы</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chRegPie"></canvas></div>
+        <ul class="legend" id="lgRegPie"></ul>
+      </div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Топ-20 стран-получателей</div><div class="card__sub" id="subInTbl"></div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csvIn">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table"><thead id="headIn"></thead><tbody id="tblIn"></tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec__title">Мировая динамика</h2>
+    <p class="sec__sub">Сумма по всем экономикам мира, 2015–2025</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Мировой приток и отток ПИИ</div><div class="card__sub">Млн $ · ось в млрд $</div></div>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chWorld"></canvas></div>
+    <p class="src">Мировые суммы притока и оттока не совпадают. Страны по-разному учитывают одни и те же сделки, и не все экономики отчитываются.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Найти страну</div><div class="card__sub">Приток и отток ПИИ любой экономики, млн $</div></div>
+      <input class="filter" type="search" id="find" placeholder="Название страны…" aria-label="Поиск страны">
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table"><thead id="headFind"></thead><tbody id="tblFind"></tbody></table>
+    </div>
+  </div>
+
+  <p class="note" id="method"></p>
+
+</main>
+
+<div id="app-footer"></div>
+
+<script src="data/fdi.js?v=20261201c"></script>
+<script src="assets/js/common.js?v=20261201c"></script>
+<script src="assets/js/components.js?v=20261201c"></script>
+<script src="assets/js/charts.js?v=20261201c"></script>
+<script src="assets/js/fdi.js?v=20261201c"></script>
+<script src="assets/js/world.js?v=20261201c"></script>
+</body>
+</html>

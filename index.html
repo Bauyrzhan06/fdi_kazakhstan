@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=20261201a">
-<link rel="stylesheet" href="assets/css/landing.css?v=20261201a">
-<link rel="stylesheet" href="assets/css/fdi.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/base.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261201c">
 </head>
 <body>
 
@@ -29,15 +29,15 @@
     <div class="stat" role="listitem"><b id="stStock">157,7</b><span id="stStockL">млрд $ накоплено ПИИ</span></div>
     <div class="stat" role="listitem"><b id="stGross">20,4</b><span id="stGrossL">млрд $ валовый приток 2025</span></div>
     <div class="stat" role="listitem"><b id="stIncome">20,5</b><span id="stIncomeL">млрд $ доходы инвесторов 2025</span></div>
-    <div class="stat" role="listitem"><b>21</b><span>страна для сравнения</span></div>
+    <div class="stat" role="listitem"><b id="stEcon">200+</b><span>экономик мира в анализе</span></div>
   </div>
 
   <section class="block" aria-labelledby="h-sections">
     <div class="block__head">
       <h2 id="h-sections">Что можно изучить</h2>
-      <p>Три раздела, которые отвечают на разные вопросы об инвестициях.</p>
+      <p>Четыре раздела: Казахстан в цифрах, соседи и весь мир.</p>
     </div>
-    <div class="cards">
+    <div class="cards cards--4">
       <a class="tile" href="stock.html">
         <div class="tile__ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8"/></svg>
@@ -65,6 +65,15 @@
         <div class="tags"><span class="tag">Центральная Азия</span><span class="tag">ЕАЭС</span><span class="tag">Рейтинг</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
+      <a class="tile" href="world.html">
+        <div class="tile__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3>ПИИ в мире</h3>
+        <p>Какие страны инвестируют больше всех, куда идут инвестиции и как капитал распределяется по регионам. Более 200 экономик, 2015–2025.</p>
+        <div class="tags"><span class="tag">Топ инвесторов</span><span class="tag">Получатели</span><span class="tag">Регионы</span></div>
+        <span class="tile__more">Открыть <i>→</i></span>
+      </a>
     </div>
   </section>
 
@@ -83,9 +92,9 @@
 </main>
 
 <div id="app-footer"></div>
-<script src="data/fdi.js?v=20261201a"></script>
-<script src="assets/js/common.js?v=20261201a"></script>
-<script src="assets/js/components.js?v=20261201a"></script>
+<script src="data/fdi.js?v=20261201c"></script>
+<script src="assets/js/common.js?v=20261201c"></script>
+<script src="assets/js/components.js?v=20261201c"></script>
 <script>
 /* Цифры панели — из data/fdi.js, чтобы обновлялись после пересборки */
 (function () {
@@ -98,6 +107,7 @@
   document.getElementById('stGrossL').textContent = 'млрд $ валовый приток ' + y;
   document.getElementById('stIncome').textContent = nf1.format(inc.y['in'][n] / 1000);
   document.getElementById('stIncomeL').textContent = 'млрд $ доходы инвесторов ' + y;
+  if (D.world) document.getElementById('stEcon').textContent = D.world.econ.length;
   document.getElementById('heroBadge').textContent = 'Национальный банк РК · Всемирный банк · ' + f.years[0] + '–' + last[0];
 })();
 </script>

@@ -95,6 +95,7 @@
     if (!ctx) return;
     var o = baseOptions(opts);
     o.scales.x.stacked = !!opts.stacked;
+    if (opts.allLabels) o.scales.x.ticks.autoSkip = false;
     if (opts.legend === undefined && series.length < 2) o.plugins.legend.display = false;
     registry[canvasId] = new Chart(ctx, {
       type: 'bar',

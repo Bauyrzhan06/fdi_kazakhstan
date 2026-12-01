@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение стран по ПИИ · Аналитика инвестиций</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/kz.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261201a">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app-header" data-active="compare"></div>
+
+<main class="container page">
+
+  <section class="hero">
+    <div class="crumbs"><a href="index.html">Главная</a><span>›</span><b>Сравнение стран</b></div>
+    <span class="hero__badge" id="badge">Всемирный банк · WDI</span>
+    <h1>Казахстан среди соседей</h1>
+    <p class="hero__sub">Чистый приток прямых иностранных инвестиций в Казахстан в сравнении со странами Центральной Азии, ЕАЭС и сопоставимыми экономиками. Методология платёжного баланса, текущие доллары США.</p>
+  </section>
+
+  <div class="kpi-row" id="kpis"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Динамика по группам стран</h2>
+    <p class="sec__sub">Выберите группу. Казахстан выделен золотым цветом.</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div class="card__tools"><div id="segGroup"></div></div>
+      <div class="card__tools"><div id="segPeriod"></div></div>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chLine"></canvas></div>
+    <p class="src">Чистый приток = новые вложения нерезидентов минус их изъятие. Он бывает отрицательным: так было в Казахстане в 2025 году и в России в 2022–2024 годах.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title" id="tblTitle">Страны группы</div><div class="card__sub">Чистый приток ПИИ, млн $</div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csv">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table">
+        <thead id="tblHead"></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Место в группе по годам</div><div class="card__sub" id="rankSub"></div></div>
+      <span class="badge badge--gold">Рейтинг</span>
+    </div>
+    <div class="card__body" id="rank"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Доля в группе</div><div class="card__sub" id="shareSub"></div></div>
+        <span class="badge badge--green">Сумма за 5 лет</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chShare"></canvas></div>
+        <ul class="legend" id="lgShare"></ul>
+      </div>
+      <p class="src">Страны с отрицательной суммой за пять лет в диаграмму не входят.</p></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><div class="card__title">Доля Казахстана в мировом притоке ПИИ</div><div class="card__sub">Чистый приток в Казахстан / мировой, %</div></div></div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--md"><canvas id="chWorld"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec__title">Казахстан: вся история</h2>
+    <p class="sec__sub">Чистый приток ПИИ с 1992 года по данным Всемирного банка</p>
+  </div>
+  <div class="card">
+    <div class="card__head"><div><div class="card__title">Чистый приток ПИИ в Казахстан</div><div class="card__sub">Млн $ · ось в млрд $</div></div></div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chKz"></canvas></div></div>
+  </div>
+
+  <p class="note" id="method"></p>
+
+</main>
+
+<div id="app-footer"></div>
+
+<script src="data/fdi.js?v=20261201a"></script>
+<script src="assets/js/common.js?v=20261201a"></script>
+<script src="assets/js/components.js?v=20261201a"></script>
+<script src="assets/js/charts.js?v=20261201a"></script>
+<script src="assets/js/fdi.js?v=20261201a"></script>
+<script src="assets/js/compare.js?v=20261201a"></script>
+</body>
+</html>

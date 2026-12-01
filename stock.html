@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Накопленные ПИИ Казахстана · Аналитика инвестиций</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/kz.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261201a">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app-header" data-active="stock"></div>
+
+<main class="container page">
+
+  <section class="hero">
+    <div class="crumbs"><a href="index.html">Главная</a><span>›</span><b>Накопленные ПИИ</b></div>
+    <span class="hero__badge" id="badge">Национальный банк РК</span>
+    <h1>Накопленные прямые инвестиции</h1>
+    <p class="hero__sub">Позиция на конец периода: сколько иностранные прямые инвесторы вложили в казахстанские предприятия и сколько казахстанские компании вложили за рубежом. Капитал и внутрикорпоративные займы, поквартально с 2005 года.</p>
+  </section>
+
+  <div class="kpi-row" id="kpis"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Главное</h2>
+    <p class="sec__sub">Выводы рассчитаны по данным на последнюю дату</p>
+  </div>
+  <div class="insights" id="insights"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Динамика позиции</h2>
+    <p class="sec__sub">Млрд $ на начало квартала · наведите на график, чтобы увидеть значения</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">ПИИ в Казахстан и за рубеж</div><div class="card__sub">Позиция на дату, млн $ · ось в млрд $</div></div>
+      <div class="card__tools"><div id="segView"></div></div>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chPos"></canvas></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Из чего состоят ПИИ в Казахстан</div><div class="card__sub" id="structSub"></div></div>
+        <span class="badge badge--green">Структура</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chStruct"></canvas></div>
+        <ul class="legend" id="lgStruct"></ul>
+      </div>
+      <p class="src">Капитал — участие иностранных инвесторов в уставном капитале и нераспределённой прибыли. Долг — займы и торговые кредиты от материнских и сестринских компаний.</p></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Изменение за год</div><div class="card__sub">Прирост позиции ПИИ в Казахстан за календарный год, млн $</div></div>
+        <span class="badge badge--gold">Δ за год</span>
+      </div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--md"><canvas id="chDelta"></canvas></div>
+      <p class="src">Позиция меняется не только из-за потоков. Её двигают и курсы валют, переоценка активов и реклассификации.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Капитал и долг по годам</div><div class="card__sub">ПИИ в Казахстан на 1 января, млн $</div></div>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chEqDebt"></canvas></div></div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec__title">Таблица по годам</h2>
+    <p class="sec__sub">Позиция на 1 января каждого года и на последнюю дату, млн $</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Позиция прямых инвестиций</div><div class="card__sub">Нетто = за рубеж − в Казахстан (отрицательное значение: иностранцы вложили больше)</div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csv">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table">
+        <thead><tr><th>На дату</th><th class="num">ПИИ в Казахстан</th><th class="num">Капитал</th><th class="num">Долг</th><th class="num">Δ за год</th><th class="num">ПИИ за рубеж</th><th class="num">Нетто</th><th>Доля капитала</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<div id="app-footer"></div>
+
+<script src="data/fdi.js?v=20261201a"></script>
+<script src="assets/js/common.js?v=20261201a"></script>
+<script src="assets/js/components.js?v=20261201a"></script>
+<script src="assets/js/charts.js?v=20261201a"></script>
+<script src="assets/js/fdi.js?v=20261201a"></script>
+<script src="assets/js/stock.js?v=20261201a"></script>
+</body>
+</html>

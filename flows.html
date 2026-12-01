@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Потоки и доходы ПИИ Казахстана · Аналитика инвестиций</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/kz.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261201a">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app-header" data-active="flows"></div>
+
+<main class="container page">
+
+  <section class="hero">
+    <div class="crumbs"><a href="index.html">Главная</a><span>›</span><b>Потоки и доходы</b></div>
+    <span class="hero__badge" id="badge">Национальный банк РК</span>
+    <h1>Потоки и доходы прямых инвестиций</h1>
+    <p class="hero__sub">Сколько капитала иностранные инвесторы вкладывают в Казахстан за год и квартал, из чего состоит приток и сколько инвесторы зарабатывают в виде дивидендов, реинвестированной прибыли и процентов.</p>
+  </section>
+
+  <div class="kpi-row" id="kpis"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Главное</h2>
+    <p class="sec__sub" id="insSub"></p>
+  </div>
+  <div class="insights" id="insights"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Приток прямых инвестиций в Казахстан</h2>
+    <p class="sec__sub">Валовый приток — все поступления от иностранных инвесторов. Чистый приток — после погашений, выкупа долей и с учётом реинвестированной прибыли.</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Валовый и чистый приток</div><div class="card__sub">Млн $ · ось в млрд $</div></div>
+      <div class="card__tools"><div id="segFlow"></div></div>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chFlow"></canvas></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Из чего складывается чистый приток</div><div class="card__sub">Компоненты чистого притока, млн $ · ниже нуля — отток</div></div>
+      <div class="card__tools"><div id="segComp"></div></div>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chComp"></canvas></div>
+    <p class="src">Капитал — новые вложения в уставный капитал за вычетом выкупа долей. Реинвестированные доходы — доля инвестора в нераспределённой прибыли. Если она отрицательна, дивиденды превысили прибыль или были убытки. Долг — займы от материнских и сестринских компаний за вычетом погашений.</p></div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec__title">Доходы иностранных инвесторов</h2>
+    <p class="sec__sub">Что прямые инвесторы заработали на вложениях в Казахстан</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Структура доходов по годам</div><div class="card__sub">Дивиденды, реинвестированные доходы, проценты · млн $</div></div>
+      </div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chInc"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Доходы инвесторов и чистый приток</div><div class="card__sub">Сколько заработано и сколько вложено заново · млн $</div></div>
+      </div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--line"><canvas id="chIncFlow"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec__title">Таблица потоков и доходов</h2>
+    <p class="sec__sub">Млн $ · ПИИ за рубеж — чистый отток казахстанских прямых инвестиций</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div class="card__tools"><div id="segTbl"></div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csv">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table">
+        <thead><tr><th>Период</th><th class="num">Валовый приток</th><th class="num">Чистый приток</th><th class="num">Капитал</th><th class="num">Реинвест.</th><th class="num">Долг</th><th class="num">Доходы инвесторов</th><th class="num">Дивиденды</th><th class="num">ПИИ за рубеж</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<div id="app-footer"></div>
+
+<script src="data/fdi.js?v=20261201a"></script>
+<script src="assets/js/common.js?v=20261201a"></script>
+<script src="assets/js/components.js?v=20261201a"></script>
+<script src="assets/js/charts.js?v=20261201a"></script>
+<script src="assets/js/fdi.js?v=20261201a"></script>
+<script src="assets/js/flows.js?v=20261201a"></script>
+</body>
+</html>

@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=20261207c">
-<link rel="stylesheet" href="assets/css/landing.css?v=20261207c">
-<link rel="stylesheet" href="assets/css/fdi.css?v=20261207c">
+<link rel="stylesheet" href="assets/css/base.css?v=20261207d">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261207d">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261207d">
 </head>
 <body>
 
@@ -20,9 +20,11 @@
 <main class="container page">
 
   <section class="hero hero--center" aria-labelledby="h1">
-    <span class="hero__badge" id="heroBadge">Национальный банк РК · Всемирный банк · 2005–2026</span>
-    <h1 id="h1">Прямые иностранные <em>инвестиции</em> в Казахстан</h1>
-    <p class="hero__sub">Сколько вложено в экономику страны, как меняется приток капитала, сколько зарабатывают иностранные инвесторы и как Казахстан выглядит на фоне соседей.</p>
+    <h1 id="h1">Прямые иностранные <em>инвестиции</em> в Казахстан <span class="h1-note">(приток, инвесторы, отрасли и сравнение с миром)</span></h1>
+    <div class="hero__badges">
+      <span class="hero__badge">Национальный банк РК · данные 2005–2026</span>
+      <span class="hero__badge">Всемирный банк · данные 1992–2025</span>
+    </div>
   </section>
 
   <div class="panel" role="list" aria-label="Коротко о данных">
@@ -35,7 +37,7 @@
   <section class="block" aria-labelledby="h-sections">
     <div class="block__head">
       <h2 id="h-sections">Что можно изучить</h2>
-      <p>Пять разделов: Казахстан в цифрах, инвесторы и отрасли, соседи и весь мир.</p>
+      <a class="howto-btn" href="#disclaimer">Дисклеймер <i>→</i></a>
     </div>
     <div class="cards">
       <a class="tile" href="stock.html">
@@ -43,7 +45,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8"/></svg>
         </div>
         <h3>Накопленные ПИИ</h3>
-        <p>Объём прямых инвестиций в Казахстан и казахстанских инвестиций за рубежом на каждую дату с 2005 года: капитал и долг.</p>
         <div class="tags"><span class="tag">Позиция</span><span class="tag">Капитал и займы</span><span class="tag">Поквартально</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
@@ -52,7 +53,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13M12 7l5 5-5 5M20 4v16"/></svg>
         </div>
         <h3>Потоки и доходы</h3>
-        <p>Валовый и чистый приток по годам и кварталам, из чего он состоит, и сколько дивидендов и процентов получают иностранные инвесторы.</p>
         <div class="tags"><span class="tag">Приток</span><span class="tag">Реинвестиции</span><span class="tag">Дивиденды</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
@@ -61,7 +61,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M20 20H3"/></svg>
         </div>
         <h3>Инвесторы и отрасли</h3>
-        <p>Из каких стран приходят инвестиции, в какие отрасли и регионы Казахстана, и куда вкладывают казахстанские компании за рубежом.</p>
         <div class="tags"><span class="tag">Страны</span><span class="tag">Отрасли</span><span class="tag">Регионы</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
@@ -70,7 +69,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
         </div>
         <h3>Сравнение стран</h3>
-        <p>Чистый приток ПИИ в Казахстан рядом с Центральной Азией, ЕАЭС и сопоставимыми экономиками за 1992–2025 годы.</p>
         <div class="tags"><span class="tag">Центральная Азия</span><span class="tag">ЕАЭС</span><span class="tag">Рейтинг</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
@@ -79,7 +77,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>
         </div>
         <h3>ПИИ в мире</h3>
-        <p>Какие страны инвестируют больше всех, куда идут инвестиции и как капитал распределяется по регионам. Более 200 экономик, 2015–2025.</p>
         <div class="tags"><span class="tag">Топ инвесторов</span><span class="tag">Получатели</span><span class="tag">Регионы</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
@@ -98,12 +95,24 @@
     </div>
   </section>
 
+  <section class="block disclaimer" id="disclaimer" aria-labelledby="h-disc">
+    <div class="block__head"><h2 id="h-disc">Дисклеймер</h2></div>
+    <ul class="disc">
+      <li><b>Характер материалов.</b> Сайт носит информационно-аналитический характер. Материалы не являются официальной позицией АО «НИХ «Байтерек» и его дочерних организаций, официальной статистикой, офертой или рекомендацией к принятию коммерческих, инвестиционных или иных решений.</li>
+      <li><b>Данные.</b> Используются открытые данные Национального банка РК (статистика прямых инвестиций по направлению вложения) и Всемирного банка (World Development Indicators) в том виде, в каком они опубликованы на дату выгрузки. Последние кварталы предварительные; источники регулярно пересматривают данные, поэтому цифры могут отличаться от более поздних публикаций.</li>
+      <li><b>Расхождения.</b> Национальный банк публикует данные по направлению вложения, Всемирный банк — по принципу активов и обязательств (РПБ6). Методики различаются, поэтому показатели двух источников за один год могут не совпадать. Данные по странам учитывают непосредственного, а не конечного инвестора: значительная часть вложений проходит через Нидерланды, Люксембург и другие транзитные юрисдикции.</li>
+      <li><b>Расчётные показатели.</b> Доли, темпы роста, суммы по группам стран и годовые итоги из квартальных данных рассчитаны на основе первичных данных и могут незначительно отличаться от опубликованных итогов из-за округления. Отрицательные значения означают, что изъятия и погашения превысили новые вложения.</li>
+      <li><b>Ответственность.</b> АО «НИХ «Байтерек» не несёт ответственности за решения, принятые на основе материалов сайта. Перед использованием в официальных документах и при принятии решений сверяйте цифры с первоисточниками.</li>
+      <li><b>Цитирование.</b> При использовании материалов указывайте источники данных: Национальный банк РК и Всемирный банк.</li>
+    </ul>
+  </section>
+
 </main>
 
 <div id="app-footer"></div>
-<script src="data/fdi.js?v=20261207c"></script>
-<script src="assets/js/common.js?v=20261207c"></script>
-<script src="assets/js/components.js?v=20261207c"></script>
+<script src="data/fdi.js?v=20261207d"></script>
+<script src="assets/js/common.js?v=20261207d"></script>
+<script src="assets/js/components.js?v=20261207d"></script>
 <script>
 /* Цифры панели — из data/fdi.js, чтобы обновлялись после пересборки */
 (function () {

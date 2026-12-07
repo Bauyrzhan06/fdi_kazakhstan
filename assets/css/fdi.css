@@ -45,6 +45,32 @@
 .cards--4 .tile { min-height: 0; }
 @media (max-width: 980px) { .cards--4 { grid-template-columns: 1fr; } }
 
-/* Шапка с пятью пунктами меню: без переносов */
-.nav a { white-space: nowrap; padding: 10px 14px; }
-@media (max-width: 1240px) { .brand__sep, .brand__prod { display: none; } }
+/* Шапка с шестью пунктами меню: без переносов; подпись у логотипа — только на широких экранах */
+.nav { gap: 2px; }
+.nav a { white-space: nowrap; padding: 10px 12px; font-size: 15px; }
+@media (max-width: 1599px) { .brand__sep, .brand__prod { display: none; } }
+/* Бургер-меню раньше, чем в base.css (там 980px), чтобы пункты не обрезались */
+@media (max-width: 1120px) {
+  .burger { display: inline-flex; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 2px;
+    padding: 10px 16px 16px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(0, 0, 0, .08); }
+  .nav.is-open { display: flex; }
+  .nav a { padding: 14px 16px; }
+}
+
+/* Страница «Инвесторы и отрасли» */
+.chart-wrap--tall { height: 520px; }
+.tb { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tb h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tb__list { margin: 0; padding: 0; list-style: none; counter-reset: tb; }
+.tb__list li { counter-increment: tb; display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tb__list li::before { content: counter(tb); width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--chip); font-size: 12px; font-weight: 700; color: var(--muted); }
+.tb__list li span { flex: 1; }
+.tb__list li b { white-space: nowrap; }
+.table tr.sub-row td { background: var(--bg); font-size: 13px; }
+.table tr.sub-row td.cell-name { padding-left: 40px; color: var(--muted); }
+.caret { display: inline-block; width: 14px; color: var(--green); }
+@media (max-width: 640px) {
+  .tb { grid-template-columns: 1fr; }
+  .chart-wrap--tall { height: 600px; }
+}

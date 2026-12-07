@@ -2,7 +2,7 @@
    charts.js — обёртки над Chart.js (стиль сайта)
    Charts.doughnut(canvasId, legendId, items, opts)   items: [{ name, value, color }]
    Charts.line(canvasId, labels, series, opts)        series: [{ name, data, color, dash?, fill? }]
-   Charts.bars(canvasId, labels, series, opts)        series: [{ name, data, color }]; opts.stacked
+   Charts.bars(canvasId, labels, series, opts)        series: [{ name, data, color }]; opts.stacked, opts.horizontal, opts.allLabels
    opts.unit — подпись в подсказке (по умолчанию «млн $»)
    Требует подключённый Chart.js (CDN).
    ============================================================ */
@@ -96,6 +96,16 @@
     var o = baseOptions(opts);
     o.scales.x.stacked = !!opts.stacked;
     if (opts.allLabels) o.scales.x.ticks.autoSkip = false;
+    if (opts.horizontal) {
+      // категории по вертикали, значения по горизонтали
+      o.indexAxis = 'y';
+      var cat = o.scales.x, val = o.scales.y;
+      cat.ticks.autoSkip = false;
+      cat.ticks.callback = function (v) { var l = this.getLabelForValue(v); return l.length > 34 ? l.slice(0, 33) + '…' : l; };
+      val.grid = { color: function (c) { return c.tick && c.tick.value === 0 ? '#b9b5ae' : 'rgba(0,0,0,.05)'; } };
+      o.scales = { x: val, y: cat };
+      o.plugins.tooltip.callbacks.label = function (c) { return ' ' + c.dataset.label + ': ' + fmtVal(c.parsed.x, opts.unit); };
+    }
     if (opts.legend === undefined && series.length < 2) o.plugins.legend.display = false;
     registry[canvasId] = new Chart(ctx, {
       type: 'bar',
@@ -144,6 +154,12 @@
         '<span class="legend__name">' + Util.esc(i.name) + '</span>' +
         '<span class="legend__pct">' + nf1.format(i.value / total * 100) + '%</span></li>';
     }).join('');
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      Object.keys(registry).forEach(function (k) { if (registry[k]) registry[k].update('none'); });
+    });
   }
 
   window.Charts = { line: line, bars: bars, doughnut: doughnut, fmtVal: fmtVal };

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инвесторы и отрасли · Аналитика инвестиций</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=20261207c">
+<link rel="stylesheet" href="assets/css/kz.css?v=20261207c">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261207c">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="app-header" data-active="investors"></div>
+
+<main class="container page">
+
+  <section class="hero">
+    <div class="crumbs"><a href="index.html">Главная</a><span>›</span><b>Инвесторы и отрасли</b></div>
+    <span class="hero__badge" id="badge">Национальный банк РК</span>
+    <h1>Кто и куда инвестирует</h1>
+    <p class="hero__sub">Валовый приток прямых инвестиций в Казахстан по странам-инвесторам, отраслям и регионам, а также куда вкладывают казахстанские компании за рубежом. Официальные таблицы Национального банка, 2005–2026.</p>
+  </section>
+
+  <div class="kpi-row" id="kpis"></div>
+
+  <div class="sec">
+    <h2 class="sec__title">Год анализа</h2>
+    <p class="sec__sub">Диаграммы и таблицы ниже показывают выбранный период</p>
+  </div>
+  <div id="segYear"></div>
+
+  <!-- ===== Страны ===== -->
+  <div class="sec">
+    <h2 class="sec__title">Кто инвестирует в Казахстан</h2>
+    <p class="sec__sub">Валовый приток прямых инвестиций по странам иностранных прямых инвесторов</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Топ-10 стран-инвесторов</div><div class="card__sub" id="subCtyPie"></div></div>
+        <span class="badge badge--green">Страны</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chCtyPie"></canvas></div>
+        <ul class="legend" id="lgCtyPie"></ul>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Крупнейшие инвесторы за 10 лет</div><div class="card__sub" id="subCtyLine"></div></div>
+        <span class="badge badge--gold">Динамика</span>
+      </div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--md"><canvas id="chCtyLine"></canvas></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Топ-15 стран-инвесторов</div><div class="card__sub" id="subCtyTbl"></div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csvCty">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table"><thead id="headCty"></thead><tbody id="tblCty"></tbody></table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Отрицательный приток</div><div class="card__sub">Страны, по которым выплаты и погашения превысили новые вложения</div></div>
+      <span class="badge badge--gold">Сокращение</span>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table"><thead id="headNeg"></thead><tbody id="tblNeg"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ===== Отрасли ===== -->
+  <div class="sec">
+    <h2 class="sec__title">В какие отрасли идут инвестиции</h2>
+    <p class="sec__sub">Валовый приток по видам экономической деятельности казахстанских получателей</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Структура по отраслям</div><div class="card__sub" id="subIndPie"></div></div>
+        <span class="badge badge--green">Отрасли</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chIndPie"></canvas></div>
+        <ul class="legend" id="lgIndPie"></ul>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Лидеры и аутсайдеры</div><div class="card__sub" id="subTopBottom"></div></div>
+        <span class="badge badge--gold">Топ-5</span>
+      </div>
+      <div class="card__body"><div class="tb" id="topBottom"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Средний годовой приток: последние 2, 5 и 10 лет</div><div class="card__sub" id="subAvg"></div></div>
+      <span class="badge badge--green">Средние</span>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--tall"><canvas id="chAvg"></canvas></div>
+    <p class="src">Если средний за 2 года выше среднего за 10 лет, приток в отрасль ускоряется. Если ниже, интерес инвесторов снижается.</p></div>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Все отрасли</div><div class="card__sub">Нажмите на отрасль, чтобы увидеть подотрасли · млн $</div></div>
+      <button class="btn btn--outline btn--sm" type="button" id="csvInd">Скачать CSV</button>
+    </div>
+    <div class="card__body card__body--flush">
+      <table class="table"><thead id="headInd"></thead><tbody id="tblInd"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ===== Регионы ===== -->
+  <div class="sec">
+    <h2 class="sec__title">Регионы Казахстана</h2>
+    <p class="sec__sub">Валовый приток по регионам расположения получателей инвестиций</p>
+  </div>
+  <div class="card">
+    <div class="card__head">
+      <div><div class="card__title">Приток по регионам</div><div class="card__sub" id="subReg"></div></div>
+      <span class="badge badge--green">Регионы</span>
+    </div>
+    <div class="card__body"><div class="chart-wrap chart-wrap--tall"><canvas id="chReg"></canvas></div>
+    <p class="src" id="regNote"></p></div>
+  </div>
+
+  <!-- ===== Отток ===== -->
+  <div class="sec">
+    <h2 class="sec__title">Куда инвестирует Казахстан</h2>
+    <p class="sec__sub">Валовый отток прямых инвестиций казахстанских прямых инвесторов за рубеж</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Топ-10 стран вложений</div><div class="card__sub" id="subOutPie"></div></div>
+        <span class="badge badge--green">За рубеж</span>
+      </div>
+      <div class="card__body"><div class="chart-split">
+        <div class="chart-wrap"><canvas id="chOutPie"></canvas></div>
+        <ul class="legend" id="lgOutPie"></ul>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card__head">
+        <div><div class="card__title">Отрасли казахстанских инвесторов</div><div class="card__sub" id="subOutInd"></div></div>
+        <span class="badge badge--gold">Отрасли</span>
+      </div>
+      <div class="card__body"><div class="chart-wrap chart-wrap--md"><canvas id="chOutInd"></canvas></div></div>
+    </div>
+  </div>
+
+  <p class="note" id="method"></p>
+
+</main>
+
+<div id="app-footer"></div>
+
+<script src="data/fdi.js?v=20261207c"></script>
+<script src="assets/js/common.js?v=20261207c"></script>
+<script src="assets/js/components.js?v=20261207c"></script>
+<script src="assets/js/charts.js?v=20261207c"></script>
+<script src="assets/js/fdi.js?v=20261207c"></script>
+<script src="assets/js/investors.js?v=20261207c"></script>
+</body>
+</html>

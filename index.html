@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=20261201c">
-<link rel="stylesheet" href="assets/css/landing.css?v=20261201c">
-<link rel="stylesheet" href="assets/css/fdi.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/base.css?v=20261207c">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261207c">
+<link rel="stylesheet" href="assets/css/fdi.css?v=20261207c">
 </head>
 <body>
 
@@ -35,9 +35,9 @@
   <section class="block" aria-labelledby="h-sections">
     <div class="block__head">
       <h2 id="h-sections">Что можно изучить</h2>
-      <p>Четыре раздела: Казахстан в цифрах, соседи и весь мир.</p>
+      <p>Пять разделов: Казахстан в цифрах, инвесторы и отрасли, соседи и весь мир.</p>
     </div>
-    <div class="cards cards--4">
+    <div class="cards">
       <a class="tile" href="stock.html">
         <div class="tile__ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8"/></svg>
@@ -54,6 +54,15 @@
         <h3>Потоки и доходы</h3>
         <p>Валовый и чистый приток по годам и кварталам, из чего он состоит, и сколько дивидендов и процентов получают иностранные инвесторы.</p>
         <div class="tags"><span class="tag">Приток</span><span class="tag">Реинвестиции</span><span class="tag">Дивиденды</span></div>
+        <span class="tile__more">Открыть <i>→</i></span>
+      </a>
+      <a class="tile" href="investors.html">
+        <div class="tile__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M20 20H3"/></svg>
+        </div>
+        <h3>Инвесторы и отрасли</h3>
+        <p>Из каких стран приходят инвестиции, в какие отрасли и регионы Казахстана, и куда вкладывают казахстанские компании за рубежом.</p>
+        <div class="tags"><span class="tag">Страны</span><span class="tag">Отрасли</span><span class="tag">Регионы</span></div>
         <span class="tile__more">Открыть <i>→</i></span>
       </a>
       <a class="tile" href="compare.html">
@@ -92,9 +101,9 @@
 </main>
 
 <div id="app-footer"></div>
-<script src="data/fdi.js?v=20261201c"></script>
-<script src="assets/js/common.js?v=20261201c"></script>
-<script src="assets/js/components.js?v=20261201c"></script>
+<script src="data/fdi.js?v=20261207c"></script>
+<script src="assets/js/common.js?v=20261207c"></script>
+<script src="assets/js/components.js?v=20261207c"></script>
 <script>
 /* Цифры панели — из data/fdi.js, чтобы обновлялись после пересборки */
 (function () {

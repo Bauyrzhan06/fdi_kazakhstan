@@ -1,133 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Холдинг «Байтерек» · Прямые иностранные инвестиции в Казахстан</title>
-<meta name="description" content="Интерактивная аналитика прямых иностранных инвестиций Казахстана: накопленные ПИИ, потоки, доходы инвесторов и сравнение со странами региона. Данные Национального банка РК и Всемирного банка.">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=20261207d">
-<link rel="stylesheet" href="assets/css/landing.css?v=20261207d">
-<link rel="stylesheet" href="assets/css/fdi.css?v=20261207d">
-</head>
-<body>
-
-<div id="app-header" data-active="index"></div>
-
-<main class="container page">
-
-  <section class="hero hero--center" aria-labelledby="h1">
-    <h1 id="h1">Прямые иностранные <em>инвестиции</em> в Казахстан <span class="h1-note">(приток, инвесторы, отрасли и сравнение с миром)</span></h1>
-    <div class="hero__badges">
-      <span class="hero__badge">Национальный банк РК · данные 2005–2026</span>
-      <span class="hero__badge">Всемирный банк · данные 1992–2025</span>
-    </div>
-  </section>
-
-  <div class="panel" role="list" aria-label="Коротко о данных">
-    <div class="stat" role="listitem"><b id="stStock">157,7</b><span id="stStockL">млрд $ накоплено ПИИ</span></div>
-    <div class="stat" role="listitem"><b id="stGross">20,4</b><span id="stGrossL">млрд $ валовый приток 2025</span></div>
-    <div class="stat" role="listitem"><b id="stIncome">20,5</b><span id="stIncomeL">млрд $ доходы инвесторов 2025</span></div>
-    <div class="stat" role="listitem"><b id="stEcon">200+</b><span>экономик мира в анализе</span></div>
-  </div>
-
-  <section class="block" aria-labelledby="h-sections">
-    <div class="block__head">
-      <h2 id="h-sections">Что можно изучить</h2>
-      <a class="howto-btn" href="#disclaimer">Дисклеймер <i>→</i></a>
-    </div>
-    <div class="cards">
-      <a class="tile" href="stock.html">
-        <div class="tile__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8"/></svg>
-        </div>
-        <h3>Накопленные ПИИ</h3>
-        <div class="tags"><span class="tag">Позиция</span><span class="tag">Капитал и займы</span><span class="tag">Поквартально</span></div>
-        <span class="tile__more">Открыть <i>→</i></span>
-      </a>
-      <a class="tile" href="flows.html">
-        <div class="tile__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13M12 7l5 5-5 5M20 4v16"/></svg>
-        </div>
-        <h3>Потоки и доходы</h3>
-        <div class="tags"><span class="tag">Приток</span><span class="tag">Реинвестиции</span><span class="tag">Дивиденды</span></div>
-        <span class="tile__more">Открыть <i>→</i></span>
-      </a>
-      <a class="tile" href="investors.html">
-        <div class="tile__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M20 20H3"/></svg>
-        </div>
-        <h3>Инвесторы и отрасли</h3>
-        <div class="tags"><span class="tag">Страны</span><span class="tag">Отрасли</span><span class="tag">Регионы</span></div>
-        <span class="tile__more">Открыть <i>→</i></span>
-      </a>
-      <a class="tile" href="compare.html">
-        <div class="tile__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
-        </div>
-        <h3>Сравнение стран</h3>
-        <div class="tags"><span class="tag">Центральная Азия</span><span class="tag">ЕАЭС</span><span class="tag">Рейтинг</span></div>
-        <span class="tile__more">Открыть <i>→</i></span>
-      </a>
-      <a class="tile" href="world.html">
-        <div class="tile__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>
-        </div>
-        <h3>ПИИ в мире</h3>
-        <div class="tags"><span class="tag">Топ инвесторов</span><span class="tag">Получатели</span><span class="tag">Регионы</span></div>
-        <span class="tile__more">Открыть <i>→</i></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="h-how">
-    <div class="block__head">
-      <h2 id="h-how">Как читать данные</h2>
-      <p>Три вида показателей отвечают на разные вопросы. Их нельзя складывать друг с другом.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>Позиция</h3><p>Накопленный объём инвестиций на определённую дату. Сколько всего вложено иностранцами в Казахстан и Казахстаном за границу.</p></div>
-      <div class="step"><h3>Потоки</h3><p>Операции за период: новые вложения в капитал, реинвестированная прибыль и займы от материнских компаний за вычетом погашений.</p></div>
-      <div class="step"><h3>Доходы</h3><p>Что инвесторы заработали за период: дивиденды, реинвестированная прибыль и проценты по внутрикорпоративным займам.</p></div>
-    </div>
-  </section>
-
-  <section class="block disclaimer" id="disclaimer" aria-labelledby="h-disc">
-    <div class="block__head"><h2 id="h-disc">Дисклеймер</h2></div>
-    <ul class="disc">
-      <li><b>Характер материалов.</b> Сайт носит информационно-аналитический характер. Материалы не являются официальной позицией АО «НИХ «Байтерек» и его дочерних организаций, официальной статистикой, офертой или рекомендацией к принятию коммерческих, инвестиционных или иных решений.</li>
-      <li><b>Данные.</b> Используются открытые данные Национального банка РК (статистика прямых инвестиций по направлению вложения) и Всемирного банка (World Development Indicators) в том виде, в каком они опубликованы на дату выгрузки. Последние кварталы предварительные; источники регулярно пересматривают данные, поэтому цифры могут отличаться от более поздних публикаций.</li>
-      <li><b>Расхождения.</b> Национальный банк публикует данные по направлению вложения, Всемирный банк — по принципу активов и обязательств (РПБ6). Методики различаются, поэтому показатели двух источников за один год могут не совпадать. Данные по странам учитывают непосредственного, а не конечного инвестора: значительная часть вложений проходит через Нидерланды, Люксембург и другие транзитные юрисдикции.</li>
-      <li><b>Расчётные показатели.</b> Доли, темпы роста, суммы по группам стран и годовые итоги из квартальных данных рассчитаны на основе первичных данных и могут незначительно отличаться от опубликованных итогов из-за округления. Отрицательные значения означают, что изъятия и погашения превысили новые вложения.</li>
-      <li><b>Ответственность.</b> АО «НИХ «Байтерек» не несёт ответственности за решения, принятые на основе материалов сайта. Перед использованием в официальных документах и при принятии решений сверяйте цифры с первоисточниками.</li>
-      <li><b>Цитирование.</b> При использовании материалов указывайте источники данных: Национальный банк РК и Всемирный банк.</li>
-    </ul>
-  </section>
-
-</main>
-
-<div id="app-footer"></div>
-<script src="data/fdi.js?v=20261207d"></script>
-<script src="assets/js/common.js?v=20261207d"></script>
-<script src="assets/js/components.js?v=20261207d"></script>
-<script>
-/* Цифры панели — из data/fdi.js, чтобы обновлялись после пересборки */
-(function () {
-  var D = window.FDI; if (!D) return;
-  var nf1 = Util.nf1, p = D.pos, f = D.flows, inc = D.income, n = f.years.length - 1, y = f.years[n];
-  var last = p.dates[p.dates.length - 1].split('-');
-  document.getElementById('stStock').textContent = nf1.format(p['in'][p['in'].length - 1] / 1000);
-  document.getElementById('stStockL').textContent = 'млрд $ ПИИ в Казахстане на ' + last[2] + '.' + last[1] + '.' + last[0];
-  document.getElementById('stGross').textContent = nf1.format(f.y.gross_in[n] / 1000);
-  document.getElementById('stGrossL').textContent = 'млрд $ валовый приток ' + y;
-  document.getElementById('stIncome').textContent = nf1.format(inc.y['in'][n] / 1000);
-  document.getElementById('stIncomeL').textContent = 'млрд $ доходы инвесторов ' + y;
-  if (D.world) document.getElementById('stEcon').textContent = D.world.econ.length;
-  document.getElementById('heroBadge').textContent = 'Национальный банк РК · Всемирный банк · ' + f.years[0] + '–' + last[0];
-})();
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Холдинг «Байтерек» · Прямые иностранные инвестиции в Казахстан</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BlUCSoY8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7HdQGrV5.css">
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+  </body>
 </html>

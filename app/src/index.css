@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+}
+
+/* ============================================================
+   EXACT DESIGN SYSTEM FROM FDI-Kazakhstan/site (Baiterek Holding)
+   base.css + landing.css + fdi.css tokens
+   ============================================================ */
+:root {
+  /* Brand palette */
+  --green: #00803d;
+  --green-hover: #00963f;
+  --green-dark: #003318;
+  --green-mid: #001a0c;
+  --green-soft: #e7f2eb;
+  --gold: #cca25e;
+  --gold-text: #8a6a2f;
+
+  /* Neutrals */
+  --bg: #f4f3f1;
+  --white: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b706c;
+  --line: #e6e3de;
+  --chip: #efebe4;
+  --red: #c0392b;
+
+  /* Mapped tokens used across all analytical components */
+  --bg-canvas: #f4f3f1;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #f8f7f5;
+  --bg-hover: rgba(0, 128, 61, 0.04);
+  --border-subtle: #e6e3de;
+  --border-strong: #d5d0c7;
+  --text-primary: #2b2b2b;
+  --text-secondary: #434744;
+  --text-muted: #6b706c;
+  --accent-teal: #00803d;
+  --accent-teal-soft: #e7f2eb;
+  --accent-gold: #8a6a2f;
+  --accent-gold-soft: rgba(204, 162, 94, 0.18);
+  --accent-cyan: #00803d;
+  --accent-rose: #c0392b;
+  --chart-grid: #eceae4;
+  --chart-axis: #6b706c;
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #e6e3de;
+
+  /* Radii & Shadows */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 18px 40px rgba(6, 60, 30, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ---------- Exact FDI-Kazakhstan Structural Classes ---------- */
+.b-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+@media (max-width: 980px) {
+  .b-container {
+    padding: 0 16px;
+  }
+}
+
+/* Sticky white top header */
+.b-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Sub-page emerald hero with radial glow & subtle lattice */
+.b-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  border-radius: var(--r-xl);
+  padding: 40px 48px;
+  margin-top: 22px;
+  background:
+    radial-gradient(900px 420px at 12% 0%, rgba(204, 162, 94, 0.26), transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, rgba(30, 170, 90, 0.28), transparent 60%),
+    linear-gradient(135deg, #064d27 0%, var(--green-dark) 100%);
+}
+.b-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 34px);
+  -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+}
+.b-hero > * {
+  position: relative;
+}
+
+/* Home Hero with official Baiterek building photo */
+.b-hero--landing {
+  text-align: center;
+  padding: 48px 32px 92px;
+  background:
+    linear-gradient(180deg, rgba(0, 40, 20, 0.44) 0%, rgba(0, 51, 24, 0.68) 100%),
+    url("./assets/hero-building.jpg") center 35% / cover no-repeat,
+    #064d27;
+}
+.b-hero--landing::before {
+  display: none;
+}
+
+.b-hero__badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+/* Floating 4-stat panel overlapping hero */
+.b-stat-panel {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: -56px auto 0;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  box-shadow: 0 18px 50px rgba(6, 60, 30, 0.14);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.b-stat {
+  padding: 16px 14px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.b-stat:last-child {
+  border-right: 0;
+}
+.b-stat b {
+  display: block;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--green);
+}
+.b-stat span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+@media (max-width: 900px) {
+  .b-stat-panel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .b-stat:nth-child(2) {
+    border-right: 0;
+  }
+  .b-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Landing feature tiles */
+.b-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  text-align: left;
+}
+.b-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0, 128, 61, 0.22);
+}
+.b-tile__ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--green-soft);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.b-tag {
+  background: var(--chip);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* Numbered step cards */
+.b-step {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.b-step__num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+/* Component card classes mapped to exact Baiterek card aesthetic */
+.term-panel {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.term-panel-alt {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.term-input {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+}
+.term-input:focus {
+  outline: none;
+  background-color: #fff;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(0, 128, 61, 0.12);
+}
+
+.term-divider {
+  border-color: var(--line);
+}
+
+/* Footer */
+.b-footer {
+  background: #e9e6e1;
+  padding: 32px 0;
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+@media (max-width: 768px) {
+  .b-hero {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+  .b-hero--landing {
+    padding: 36px 20px 80px;
+  }
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+}
